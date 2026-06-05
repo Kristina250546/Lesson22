@@ -1,0 +1,22 @@
+package models
+
+import "gorm.io/gorm"
+
+type User struct {
+	gorm.Model
+	Name     string `json:"name"`
+	Email    string `json:"email"`
+	Password string `json:"passwod"`
+}
+
+type Post struct {
+	gorm.Model
+	Title  string `json:"title"`
+	Body   string `json:"body"`
+	UserID uint   `json:"user_id"`
+}
+
+type LoginRequest struct {
+	Email   string `json:"email"`
+	Pasword string `json:"password"`
+}
